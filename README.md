@@ -1,5 +1,7 @@
 # 圣诞灯串外贸获客｜从找买家到跟进复盘
 
+[v0.2 发布说明](https://github.com/loneryqt/christmas-light-prospecting/releases/tag/v0.2) · [下载 v0.2 ZIP](https://github.com/loneryqt/christmas-light-prospecting/archive/refs/tags/v0.2.zip)
+
 **[完整操作手册](docs/PLAYBOOK.md) · [更新记录](CHANGELOG.md) · [离线流程示例](scripts/demo_flow.py)**
 
 | 阶段 | 你会得到什么 |
