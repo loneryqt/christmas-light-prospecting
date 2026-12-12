@@ -4,6 +4,24 @@
 
 **[立即试用](#立即试用) · [搜客词表](skills/holiday-lighting-prospecting/references/search-scope.md) · [买家背调](skills/buyer-due-diligence/SKILL.md) · [导入自己的名单](docs/WORKBOOK_SCHEMA.md)**
 
+## 让 AI 拉取并启动项目
+
+把下面整段复制给能在你电脑上联网、读写文件和运行终端命令的 AI 助手。演示看板直接运行源码，无需编译。
+
+```text
+请在我的电脑上实际下载并启动「圣诞灯串外贸获客工作台」，完成后给我可点击的本地地址。
+
+1. 检查操作系统、Git 和 node --version。优先使用已安装的 Node.js 22 或 24。缺少可用的 Node.js 时，先征得我同意再安装。
+2. 在当前工作区选一个全新的目录，执行
+   git clone --depth 1 https://github.com/loneryqt/christmas-light-prospecting.git christmas-light-prospecting
+   如果目录已存在，改用未占用的目录名，保留旧文件。没有 Git 时，下载并解压
+   https://github.com/loneryqt/christmas-light-prospecting/archive/refs/heads/main.zip
+3. 进入含 README.md 和 board/server.js 的项目根目录，阅读启动说明。只用随附的 demo.json，无需 npm install、Python、API 密钥或 GitHub 登录。不要导入私人数据、运行联网搜客或发送邮件。
+4. 用独立终端或可持续运行的后台进程执行 node board/server.js。仅在本机运行，默认端口 8791。若被占用，为新进程设置环境变量 PORT 为其他空闲端口，保留原服务。
+5. 确认新进程仍在运行。用实际端口访问 http://127.0.0.1:8791/ 和 /api/hub，确认首页返回 HTTP 200、接口返回的 customers 数组有 6 家演示商户且 errors 为空。失败时查看日志，修复环境或端口问题后重试。
+6. 保持服务运行，告诉我看板链接、项目所在目录、检查结果和如何停止本次进程。如果你的终端运行在远程沙箱，或会话结束时进程会退出，请说明限制，给我适用于本机的启动命令。
+```
+
 ## 立即试用
 
 1. 在 GitHub 点击 **Code → Download ZIP**，解压到可写目录。准备 Node.js 22 或 24。
