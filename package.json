@@ -1,0 +1,1 @@
+{"name":"christmas-light-prospecting","private":true,"scripts":{"start":"node board/server.js"}}

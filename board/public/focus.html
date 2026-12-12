@@ -1,0 +1,108 @@
+<!-- 沉浸核查页：队列由 index 传入的筛选排序快照决定（/api/queue 一次性拉取）。 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>沉浸核查 · 分数看板</title>
+  <style>
+
+
+
+
+
+
+  </style>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./focus.css">
+<link rel="stylesheet" href="hub.css"></head>
+<body class="fx-body">
+
+<aside class="fx-side" id="fx-side">
+  <div class="fx-side-head">
+    <a href="/" class="fx-brand">总览</a>
+    <button class="fx-back" id="f-back">← 返回</button>
+  </div>
+  <div class="fx-filters" id="f-filter-summary">—</div>
+  <input class="fx-search" id="f-search" placeholder="搜索公司 / 国家 / 接力号（/ 聚焦）" autocomplete="off">
+  <label class="fx-toggle"><input type="checkbox" id="f-unscored"> 只看未评（切换为未评子队列）</label>
+  <div class="fx-count" id="f-count">—</div>
+  <div class="fx-list" id="f-list"></div>
+  <div class="fx-side-foot">J 下一家 · K 上一家 · S 保存 · N 保存并下一家 · Esc 回表格 · / 搜索</div>
+</aside>
+
+<main class="fx-main">
+  <header class="fx-top">
+    <div class="fx-idx" id="f-idx">—</div>
+    <div class="fx-title">
+      <h1 id="f-company">载入中…</h1>
+      <div class="fx-meta" id="f-meta"></div>
+    </div>
+    <div class="fx-state" id="f-state"></div>
+    <div class="fx-nav">
+      <button class="fx-btn" id="f-prev" title="上一家 (K)">← 上一家</button>
+      <button class="fx-btn primary" id="f-next" title="下一家 (J)">下一家 →</button>
+    </div>
+  </header>
+
+  <div class="fx-scroll" id="fx-scroll">
+    <section class="fx-score">
+      <div class="fx-total-box">
+        <div class="fx-total" id="f-total">0</div>
+        <div class="fx-total-lb">手动总分 / 100</div>
+        <div class="fx-suggest-lb">建议分 <b id="f-suggest">—</b></div>
+      </div>
+      <div class="fx-sliders" id="f-sliders"></div>
+      <div class="fx-form">
+        <label class="fx-field"><span>分级</span>
+          <select id="f-grade">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="候选">候选</option>
+            <option value="剔除">剔除</option>
+            <option value="">（不改分级）</option>
+          </select>
+        </label>
+        <label class="fx-field"><span>状态</span>
+          <select id="f-status">
+            <option value="normal">正常</option>
+            <option value="dropped">弃用</option>
+          </select>
+        </label>
+        <label class="fx-field wide"><span>备注</span>
+          <textarea id="f-note" rows="3" placeholder="核查结论 / 弃用原因 / 下一步（随分数一起回传）"></textarea>
+        </label>
+        <div class="fx-actions">
+          <button class="fx-btn primary" id="f-save">保存 (S)</button>
+          <button class="fx-btn" id="f-savenav">保存并下一家 (N)</button>
+          <button class="fx-btn ghost" id="f-clear">撤销改动</button>
+          <span class="fx-dirty" id="f-dirty"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="fx-cols">
+      <div class="fx-col">
+        <h3>主表信息 <span class="fx-col-sub" id="f-main-sub"></span></h3>
+        <dl class="fx-facts" id="f-main-facts"></dl>
+      </div>
+      <div class="fx-col">
+        <h3>背调信息 <span class="fx-col-sub" id="f-dd-sub"></span></h3>
+        <dl class="fx-facts" id="f-dd-facts"></dl>
+      </div>
+    </section>
+
+    <section class="fx-links" id="f-links"></section>
+
+    <section class="fx-history">
+      <h3>改动历史 <span class="fx-col-sub">最近 20 条 · 来自 change-log.jsonl</span></h3>
+      <div class="fx-timeline" id="f-history">—</div>
+    </section>
+  </div>
+</main>
+
+<div class="fx-toast" id="f-toast" hidden></div>
+<script src="./focus.js"></script>
+</body>
+</html>

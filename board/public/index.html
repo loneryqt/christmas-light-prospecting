@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分数看板 · 客户核查工作台</title>
+  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="hub.css"></head>
+<body>
+<nav class="hubnav"><a class="logo" href="/">外贸获客</a><a href="/#overview">生产总览</a><a href="/#relay">接力任务</a><a href="/index.html">客户核查</a><a href="/focus.html">沉浸核查</a><a href="/#review">人工回传</a><a href="/#data">数据管理</a></nav><div role="alert" id="warning"></div>
+  <header class="topbar">
+    <div class="brand">
+      <h1>客户核查</h1>
+      <span class="tag">人工调整预览 · 正式资格保持不变</span>
+    </div>
+    <div class="meta" id="meta">加载中…</div>
+    <div class="acts">
+      <button class="btn ghost" id="btn-export">导出回传 CSV</button>
+      <span class="ov-stat" id="ov-stat"></span>
+    </div>
+  </header>
+
+  <nav class="market-tabs" id="tabs"></nav>
+
+  <section class="toolbar">
+    <div class="search">
+      <input id="search" type="search" placeholder="搜索公司 / 域名 / 邮箱 / 城市 / 编号（按 / 聚焦）" autocomplete="off">
+    </div>
+    <div class="chips" id="qual-chips"></div>
+    <div class="chips" id="grade-chips"></div>
+    <label class="chk"><input type="checkbox" id="f-risk"> 有风险</label>
+    <label class="chk"><input type="checkbox" id="f-missing"> 缺邮箱</label>
+    <select id="f-state" title="人工改动状态">
+      <option value="">全部改动状态</option>
+      <option value="scored">已打分</option>
+      <option value="unscored">未打分</option>
+      <option value="dropped">已弃用</option>
+      <option value="graded">已改分级</option>
+    </select>
+    <select id="sort" title="排序字段">
+      <option value="total">总分（手动优先）</option>
+      <option value="suggest">建议总分</option>
+      <option value="manual">手动分（已评优先）</option>
+      <option value="purchase">采购信号</option>
+      <option value="contact">联系可用性</option>
+      <option value="product">商品匹配</option>
+      <option value="risk">风险可控分</option>
+      <option value="grade">分级（A→剔除）</option>
+      <option value="country">国别</option>
+      <option value="row">行号</option>
+    </select>
+    <button class="btn ghost" id="dir" title="切换排序方向">↓</button>
+    <button class="btn ghost" id="btn-score-filter" title="按分数区间筛选">分数筛选 <b id="sf-count"></b></button>
+    <select id="size" title="每页条数">
+      <option value="50">50 / 页</option>
+      <option value="100">100 / 页</option>
+      <option value="200">200 / 页</option>
+    </select>
+    <button class="btn ghost" id="btn-reset">重置</button>
+    <div class="hint">j / k 移动 · Enter 打开详情 · Esc 关闭 · 点击表头可按该列排序 · 分数与分级回传写入 overrides.json（不动主表）</div>
+  </section>
+
+  <section class="score-filter" id="score-filter" hidden>
+    <div class="sf-head">
+      <span>分数筛选：总分 0–100，四维各 0–25，留空表示不限（按手动分优先，未打分的用建议分）</span>
+      <button class="btn ghost small" id="sf-reset">清除全部</button>
+    </div>
+    <div class="sf-grid" id="sf-grid"></div>
+  </section>
+
+  <section class="table-wrap">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th class="c-row">行号</th>
+          <th class="c-co">公司</th>
+          <th class="c-ct">国别</th>
+          <th class="c-gr">分级</th>
+          <th class="c-qu">资格</th>
+          <th class="c-sc sortable" data-sort="suggest">建议分</th>
+          <th class="c-sc sortable" data-sort="manual">手动分</th>
+          <th class="c-sc sortable" data-sort="purchase">采购</th>
+          <th class="c-sc sortable" data-sort="contact">联系</th>
+          <th class="c-sc sortable" data-sort="product">商品</th>
+          <th class="c-sc sortable" data-sort="risk">风险</th>
+          <th class="c-st">状态</th>
+          <th class="c-rl">接力</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+
+  <div class="pager" id="pager"></div>
+
+  <aside class="drawer" id="drawer" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2 id="d-company">—</h2>
+        <div class="sub" id="d-sub"></div>
+      </div>
+      <div class="drawer-acts">
+        <button class="btn" id="d-focus">沉浸核查 ⤢</button>
+        <button class="btn ghost" id="d-close">关闭 (Esc)</button>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="score-card">
+        <div class="score-total">
+          <div>
+            <span class="lbl">手动总分</span>
+            <b id="d-total">0</b>
+          </div>
+          <div class="ref">建议分 <span id="d-suggest">—</span></div>
+        </div>
+        <div class="sliders" id="d-sliders"></div>
+        <div class="row2">
+          <label>分级
+            <select id="d-grade">
+              <option value="">不覆盖（跟随原表）</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="候选">候选</option>
+              <option value="剔除">剔除</option>
+            </select>
+          </label>
+          <label>状态
+            <select id="d-status">
+              <option value="normal">正常</option>
+              <option value="dropped">弃用</option>
+            </select>
+          </label>
+        </div>
+        <textarea id="d-note" rows="3" placeholder="核查备注 / 弃用原因（回传时一并保存）"></textarea>
+        <div class="score-actions">
+          <button class="btn" id="d-save">保存并回传</button>
+          <button class="btn ghost" id="d-clear">撤销改动</button>
+          <span class="fb" id="d-feedback"></span>
+        </div>
+        <div class="score-links">
+          <a id="d-site" target="_blank" rel="noopener">打开官网核查</a>
+          <button class="btn ghost small" id="d-copy">复制邮箱</button>
+        </div>
+      </div>
+      <div class="facts" id="d-facts"></div>
+      <div class="evidence" id="d-evidence"></div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

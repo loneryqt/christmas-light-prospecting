@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>外贸获客 · 生产与核查工作台</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="hub.css"></head><body class="hub">
+<nav class="hubnav"><a class="logo" href="/">外贸获客</a><a href="/#overview">生产总览</a><a href="/#relay">接力任务</a><a href="/index.html">客户核查</a><a href="/focus.html">沉浸核查</a><a href="/#review">人工回传</a><a href="/#data">数据管理</a></nav><div role="alert" id="warning"></div>
+<main><header><div><small id="snapshot">本地工作台</small><h1 id="title">生产总览</h1></div><div class="tools"><a id="resume" hidden>继续核查</a><button onclick="location.reload()">刷新数据 ↻</button></div></header>
+<section id="overview">
+<div class="kpis" id="stats"></div>
+<div class="split"><article><header><h2>高分客户补证</h2><label>最低分 <input id="threshold" type="number" min="0" max="100" value="75"></label></header>
+<div class="tools" id="picks"></div>
+<p>仅正式合格客户，人工分优先。同一客户可有多项缺口。采购路径按职务和渠道文字初筛，仍需核实采购权。</p>
+<div class="tools"><select id="area" aria-label="客户市场"><option value="">全部市场</option><option value="na">北美</option><option value="eu">欧洲</option></select><input id="query" type="search" placeholder="公司、国家、编号"><button id="gapExport">导出筛选 CSV</button></div>
+<div id="gaps"></div><header><button id="prev">上一页</button><small id="page"></small><button id="next">下一页</button></header></article>
+<aside><article id="pending"></article><article id="quality"></article></aside></div>
+<header><h2>生产与接力分析</h2><button id="analysisExport">导出图表数据 CSV</button></header>
+<div class="charts"><article><h3>市场与正式资格</h3><div class="chart" id="chart-region"></div></article><article><h3>接力任务分布</h3><div class="chart" id="chart-relay"></div></article><article><h3>客户数量前 12 个国家或地区</h3><div class="chart" id="chart-country"></div></article><article><h3>背调原优先级 × 资格</h3><div class="chart" id="chart-matrix"></div></article><article><h3>联系方式字段覆盖率</h3><div class="chart" id="chart-contact"></div></article><article><h3>剔除原因</h3><div class="chart" id="chart-risk"></div></article></div></section>
+<section id="relay" hidden><article><div class="tools" id="states"></div><div class="tools" id="filters">
+<input type="search" id="searchTask" placeholder="公司、编号、证据、下一步"><select id="region" aria-label="接力地区"><option value="">全部地区</option><option value="na">北美</option><option value="eu">欧洲</option><option value="pilot">欧洲试跑</option></select>
+<select id="grade" aria-label="分级"><option value="">全部分级</option><option>A</option><option>B</option><option>C</option><option>候选</option><option>试跑</option><option>剔除</option></select>
+<select id="riskType" aria-label="历史风险"><option value="">全部历史风险</option></select><select id="order" aria-label="任务排序"><option value="">默认顺序</option><option value="grade">分级优先</option><option value="risk">风险优先</option><option value="id">ID 排序</option></select><label><input type="checkbox" id="risk"> 有风险</label><label><input type="checkbox" id="prod"> 已入库</label><label><input type="checkbox" id="applied"> 本批已写入</label>
+<button id="reset">重置</button><button id="taskExport">导出当前视图 CSV</button></div>
+<p id="amount"></p></article><div id="cards"></div></section>
+<section id="review" hidden><article><header><h2>逐家二次确认</h2><div class="tools"><a href="/api/export/overrides.csv">回传 CSV</a><a href="/api/export/overrides.json">JSON</a><button id="decisionExport">导出确认清单</button></div></header>
+<p>保存时先校验或创建原始归档，再追加确认清单。通过后仍需主控另起版本写表。重新评分会重新进入待确认。</p><div id="reviewCounts" class="tools"></div></article><div id="decisions"></div></section>
+<section id="data" hidden><article id="checks"></article><article id="archives"></article><article><header><h2>交接摘要</h2><button id="summaryCopy">复制摘要</button></header><pre id="summary"></pre><p>接力断点只读。切换主控前须先停写并完成同步。网页评分和二次确认均不改变正式统计，不发送邮件。</p></article></section>
+</main><div id="msg" role="status" hidden></div><script src="shared/echarts.min.js"></script><script src="hub.js"></script></body></html>

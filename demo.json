@@ -1,0 +1,116 @@
+[
+  {
+    "id": "NA-1001",
+    "company": "演示 · 雪松园艺",
+    "country": "US",
+    "grade": "B",
+    "state": "todo",
+    "scores": [
+      20,
+      18,
+      23,
+      22
+    ],
+    "dd_product": "200 LED 暖白密集灯串",
+    "email": "info@demo0.invalid",
+    "product_source": "https://demo0.invalid/products/lights",
+    "dd_next": "核实采购负责人",
+    "reason": "",
+    "dd_risk": ""
+  },
+  {
+    "id": "NA-1002",
+    "company": "演示 · 极光节庆店",
+    "country": "CA",
+    "grade": "候选",
+    "state": "hold",
+    "scores": [
+      12,
+      4,
+      15,
+      18
+    ],
+    "dd_product": "冰条灯，单品待核",
+    "email": "",
+    "product_source": "",
+    "dd_next": "核实当季商品页",
+    "reason": "",
+    "dd_risk": ""
+  },
+  {
+    "id": "NA-1003",
+    "company": "演示 · 松针工程",
+    "country": "US",
+    "grade": "剔除",
+    "state": "done",
+    "scores": [
+      0,
+      5,
+      4,
+      5
+    ],
+    "dd_product": "",
+    "email": "",
+    "product_source": "",
+    "dd_next": "已完成排除复核",
+    "reason": "仅安装服务",
+    "dd_risk": "业务范围不符"
+  },
+  {
+    "id": "EU-1004",
+    "company": "演示 · 冬日花园",
+    "country": "NL",
+    "grade": "A",
+    "state": "todo",
+    "scores": [
+      24,
+      22,
+      24,
+      24
+    ],
+    "dd_product": "600 LED 定时闪烁灯串",
+    "email": "buying@demo3.invalid",
+    "product_source": "https://demo3.invalid/products/lights",
+    "dd_next": "核实采购负责人",
+    "reason": "",
+    "dd_risk": ""
+  },
+  {
+    "id": "EU-1005",
+    "company": "演示 · 星光家居",
+    "country": "DE",
+    "grade": "B",
+    "state": "hold",
+    "scores": [
+      20,
+      17,
+      22,
+      22
+    ],
+    "dd_product": "电池微型铜线灯串",
+    "email": "info@demo4.invalid",
+    "product_source": "https://demo4.invalid/products/lights",
+    "dd_next": "核实当季商品页",
+    "reason": "",
+    "dd_risk": ""
+  },
+  {
+    "id": "EU-1006",
+    "company": "演示 · 冰晶工坊",
+    "country": "FR",
+    "grade": "剔除",
+    "state": "done",
+    "scores": [
+      0,
+      7,
+      6,
+      4
+    ],
+    "dd_product": "",
+    "email": "",
+    "product_source": "",
+    "dd_next": "已完成排除复核",
+    "reason": "竞争品牌",
+    "dd_risk": "业务范围不符"
+  }
+]
