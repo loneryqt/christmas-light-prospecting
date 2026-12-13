@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 获客 · 外贸获客工作台</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="ai.css">
+</head><body class="hub ai">
+<nav class="hubnav"><a class="logo" href="/">外贸获客</a><a href="/#overview">生产总览</a><a class="active" aria-current="page" href="/ai.html">AI 获客</a><a href="/#relay">接力任务</a><a href="/index.html">客户核查</a><a href="/focus.html">沉浸核查</a><a href="/#review">人工回传</a><a href="/#data">数据管理</a></nav>
+<main>
+<header class="pageTitle"><h1>AI 获客</h1><div class="actions"><button id="example">载入德国园艺中心示例</button><a href="#history" id="draftLink">最近草稿</a></div></header>
+<article id="delivery" hidden><header><h2>对话任务</h2></header>
+<div id="current" aria-live="polite"></div><div class="actions" id="controls"></div></article>
+<form id="brief" class="workspace" autocomplete="off"><div class="column">
+<article id="policy">
+<header><h2>获客方案</h2><label class="toggle"><input type="checkbox" id="useCard" role="switch"> 本次使用获客预设卡片</label></header>
+<p id="ruleHint"></p>
+<div id="priority" hidden><label><input type="radio" name="priorityMode" value="skill" checked> Skill 优先（默认）</label>
+<label><input type="radio" name="priorityMode" value="card"> 仅本次卡片优先</label></div>
+<label id="exceptions" hidden>拟申请的资格例外（选填，每行一项）<textarea id="exception" maxlength="500" rows="3" placeholder="例如 允许本批无公开邮箱、仅有官网表单的客户进入合格清单"></textarea>
+<small>AI 会逐项列出原规则、例外和影响，等你在对话里确认后才执行。提交不代表批准。</small></label>
+<fieldset id="planBox"><legend>选择获客方案</legend><div id="plans"></div></fieldset></article>
+<article id="direction">
+<header><h2>客户匹配范围</h2><button type="button" id="resetDirection">重置范围</button></header>
+<div id="scale" role="group" aria-label="潜客扩散到精准垂类"></div>
+<p id="strategy" aria-live="polite"></p>
+<div id="breadths"></div>
+<header><h2>单家核查深度</h2><div id="depthQuick" class="segments" role="group" aria-label="单家核查深度"></div></header>
+<small id="depthHint"></small>
+</article>
+<div id="customPanel" hidden><article id="conditions">
+<header><h2>获客条件 <small>全部选填</small></h2><div class="switch"><button type="button" id="direct" aria-pressed="true">直接填写</button><button type="button" id="guide" aria-pressed="false">Grill Me 逐问</button></div></header>
+<p>只填想限定的条件，也可以全部留空。未填项沿用当前对话和项目规则，范围不明确时先在对话里确认。</p>
+<div id="progress" hidden></div>
+<div id="fields"></div>
+<header id="steps" hidden><button type="button" id="back">上一步</button><button type="button" id="next" class="on">下一步 →</button></header>
+</article>
+
+<div id="tune" hidden><article id="scoring"><header><h2>各维度评分与证据</h2><button type="button" id="restore">重置评分与深度</button></header>
+
+<p>选深度决定查到哪一步，拖动权重决定排序。五档分数按实际证据判定，深查不会自动加分。</p>
+<div id="weights"></div></article>
+<article id="simulation"><header><h2>评分试算</h2><small>仅预览 · 不进入任务</small></header>
+<details id="calculator"><summary>试算一家公司</summary>
+<p>每维只取证据支持的最高档。待核维度形成分数区间，按下限排序。已证实不符合记 0 分。试算不进入任务。</p>
+<div id="trial"></div><strong id="estimate"></strong>
+<p id="math"></p></details>
+</article>
+<article id="contactRule"><header><h2>联系渠道与规则</h2></header>
+<label>联系渠道要求<select id="channel"><option>公开商务邮箱，标注用途</option><option>采购部门邮箱或具名采购邮箱</option><option>仅具名决策人或采购人邮箱</option></select></label>
+<p id="gate"></p>
+<details><summary>预设与项目规则如何配合</summary>
+<p>优先级只影响本批研究顺序。即使权重为零，也要查重、核实在售商品与联系方式、排除竞争风险。仅暂缓名单中的企业可按规则使用已核实的官方表单。</p>
+<p>本次邮箱筛选与正式资格分开判断。资格例外须在对话中逐项确认。</p></details>
+</article>
+<article id="reporting"><header><h2>对话汇报</h2></header>
+<label>每核查几家在对话中汇报<select id="batch"><option>1</option><option>3</option><option>5</option><option>10</option><option>20</option></select></label>
+<p>最后一批不足设定数量也会汇报。可在对话中调整或暂停。</p></article>
+<article id="myPresets"><header><h2>我的预设</h2><small>只保存在当前浏览器</small></header>
+<p>保存七项获客条件、搜索方向、核查深度、权重及联系要求。同名预设会更新，付费授权和资格例外不保存。</p>
+<div class="actions"><input id="presetName" maxlength="36" placeholder="自定义预设名称" aria-label="自定义预设名称"><button type="button" id="savePreset">保存为预设</button></div>
+<div class="choices" id="presets"></div><div id="presetMsg" role="status"></div>
+</article></div></div></div>
+<aside id="side"><article id="result">
+<div class="previewTop"><header><h2>任务预览</h2><small id="activeMode">Skill 默认</small></header>
+<section id="budget" aria-labelledby="searchMode">
+<header><h3 id="searchMode">搜索方式</h3><small>仅本次生效</small></header>
+<label class="apiToggle" for="paid"><span>Google Places 付费 API</span><input type="checkbox" role="switch" id="paid" autocomplete="off"></label>
+<label id="limitRow" hidden>本次调用上限（次）<input id="apiLimit" type="number" min="1" max="1000" step="1" required value="5"></label>
+<p id="cost" aria-live="polite"></p></section></div>
+<div id="skillPreview">
+<h3>节日灯饰买家筛选</h3>
+<dl>
+<dt>目标客户</dt><dd>北美与欧洲的节日灯饰零售商、园艺中心及相关电商。</dd>
+<dt>商品证据</dt><dd>核实在售灯串、发光小树或枝条，排除纯永久照明。</dd>
+<dt>联系渠道</dt><dd>核实公开商务邮箱及用途。采购部门共享邮箱与具名采购邮箱同计。</dd>
+<dt>资格核验</dt><dd>按采购主体查重，核查营业与竞争风险。缺证的客户单列待核。</dd>
+</dl>
+<p>具体市场、数量和核查深度由对话确定。</p>
+<button type="button" id="submitSkill" class="on">按 Skill 提交到对话</button>
+<button type="button" id="begin">自定义获客条件（选填）</button>
+</div>
+<div id="taskPreview" hidden>
+<section id="conflicts" aria-live="polite"></section>
+<div id="summary"></div><button id="jump" type="button">补充获客条件（选填）</button>
+<details><summary>查看完整 AI 指令</summary><pre id="prompt"></pre></details>
+<div class="actions"><button type="button" id="save">保存草稿</button><button class="on" type="submit">提交到对话收件箱</button></div>
+<p>监听期间自动接收。离线时在项目对话说“执行工作台任务”。可在对话里暂停、调整或取消。</p>
+<button type="button" id="copy">复制完整指令</button>
+</div><div role="status" id="notice"></div>
+</article>
+<div id="connection"><strong>对话收件箱</strong><small id="listener">正在检查连接</small></div></aside>
+</form>
+<section id="history" hidden><header><h2>最近草稿</h2><small>仅保存在此浏览器，最多 10 份</small></header><div id="drafts"></div></section>
+</main><script src="rules.js"></script><script src="evidence.js"></script><script src="ai.js"></script></body></html>

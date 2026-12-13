@@ -1,8 +1,14 @@
 # 圣诞灯串外贸获客｜从找买家到跟进复盘
 
-[v0.2 发布说明](https://github.com/loneryqt/christmas-light-prospecting/releases/tag/v0.2) · [下载 v0.2 ZIP](https://github.com/loneryqt/christmas-light-prospecting/archive/refs/tags/v0.2.zip)
+[v0.3 发布说明](https://github.com/loneryqt/christmas-light-prospecting/releases/tag/v0.3) · [下载 v0.3 ZIP](https://github.com/loneryqt/christmas-light-prospecting/releases/download/v0.3/christmas-light-prospecting-v0.3.zip)
 
 **[完整操作手册](docs/PLAYBOOK.md) · [更新记录](CHANGELOG.md) · [离线流程示例](scripts/demo_flow.py)**
+
+## v0.3 新增 AI 获客工作台
+
+安装 Node.js 22 或 24，解压后在根目录运行 `npm start`，打开 [AI 获客](http://127.0.0.1:8791/ai.html)。无需 API 密钥即可试用。首次使用可载入德国园艺中心示例，修改客户匹配范围与单家核查深度，展开完整指令后复制给 AI。
+
+也可按 Skill 提交到本地收件箱。接收依赖能访问项目文件的 AI 对话，网页不会自动启动模型、调用付费接口或发送邮件。完整步骤见[任务收件箱与评分说明](docs/PLAYBOOK.md#ai-获客与任务收件箱)。
 
 | 阶段 | 你会得到什么 |
 |---|---|

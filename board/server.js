@@ -1,5 +1,5 @@
 /* 分数看板服务（零依赖，Node 内置模块）
- * 只读加载 data/customers.json；人工评分回传写入 overrides/，不触碰主表/背调/断点。
+ * 只读加载 local.json 或 demo.json，回传与任务分别保存到 private/。
  * 启动：node server.js   （默认 http://127.0.0.1:8791）
  */
 'use strict';
@@ -384,6 +384,7 @@ function serveStatic(pathname, res) {
   });
 }
 
+const aiInbox=require('./ai-inbox').inbox();
 const server = http.createServer(async (req, res) => {
   if(req.headers.host!==HOST+':'+PORT)return sendJson(res,403,{error:'Use 127.0.0.1'});
   const reqUrl = new URL(req.url, 'http://' + (req.headers.host || HOST));
@@ -391,6 +392,21 @@ const server = http.createServer(async (req, res) => {
   const query = Object.fromEntries(reqUrl.searchParams.entries());
   try {
     if (req.method!=='GET' && (req.headers['x-board']!=='local' || (req.headers.origin && req.headers.origin!=='http://'+req.headers.host))) return sendJson(res,403,{error:'请从本地工作台提交'});
+    if(p==='/api/ai-task'){
+      if(!['127.0.0.1:'+PORT,'localhost:'+PORT].includes(req.headers.host) ||
+        req.headers['x-board']!=='local' || (req.headers.origin && req.headers.origin!=='http://'+req.headers.host))
+        return sendJson(res,403,{error:'请在本机工作台操作'});
+      res.setHeader('Vary','Origin');
+      if(req.method==='GET')return sendJson(res,200,aiInbox.state());
+      if(req.method!=='POST')return sendJson(res,405,{error:'不支持的操作'});
+      try{
+        req.setEncoding('utf8');
+        const b=await readBody(req);
+        if(b.action==='submit')aiInbox.submit(b);
+        else aiInbox.update(b.id,b.version,b.action,null,true);
+        return sendJson(res,200,aiInbox.state());
+      }catch(err){return sendJson(res,409,{error:err.message})}
+    }
     if(p==='/api/hub' && req.method==='GET') return sendJson(res,200,{...hub.summary(overrides),edited:overrides.updatedAt});
     if(p==='/api/confirm' && req.method==='POST') return confirmReview(req,res);
     if(p==='/api/meta'||p==='/api/queue'||p.startsWith('/api/customer/'))meta.errors=hub.state(overrides).errors;
